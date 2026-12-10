@@ -78,7 +78,8 @@ jobs:
             NR > 1 && $1 ~ /^\/usr\/lib\/lib(z|pcap|pcre)[0-9.]*\.dylib$/ { exit 1 }
           '
           dist/httpflow -h
-          dist/httpflow -r pcap_files/100continue.pcap -u '.*'
+          dist/httpflow -r pcap_files/100continue.pcap -u '.*' > "$RUNNER_TEMP/httpflow-smoke.out"
+          test -s "$RUNNER_TEMP/httpflow-smoke.out"
           tar -czf httpflow-macos13-x86_64.tar.gz -C dist httpflow licenses
 
       - uses: actions/upload-artifact@v4
