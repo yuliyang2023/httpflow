@@ -51,8 +51,12 @@ jobs:
               --disable-dbus --disable-bluetooth --disable-netmap
             make -j "$jobs" libpcap.a
           )
+          include="$deps/include"
+          mkdir -p "$include/pcap"
+          cp "$zlib/zlib.h" "$zlib/zconf.h" "$pcre/pcre.h" "$pcap/pcap.h" "$include/"
+          cp "$pcap"/pcap/*.h "$include/pcap/"
           make -j "$jobs" \
-            CXXFLAGS="$CXXFLAGS -std=c++11 -I$zlib -I$pcre -I$pcap" \
+            CXXFLAGS="$CXXFLAGS -std=c++11 -I$include" \
             LIBS="$target $zlib/libz.a $pcap/libpcap.a $pcre/.libs/libpcre.a"
 
           mkdir -p dist/licenses
